@@ -1,0 +1,50 @@
+{
+  "tipo": "String",
+  "dato": "Hospital UPTC Sogamoso",
+  "hijos": [
+    {
+      "tipo": "String",
+      "dato": "Pacientes",
+      "hijos": [
+        {
+          "tipo": "Paciente",
+          "dato": {
+            "id": "000001",
+            "nombre": "Juan"
+          },
+          "hijos": [
+            {
+              "tipo": "Cita",
+              "dato": {
+                "date": "2026-05-08",
+                "paciente": {
+                  "id": "000001",
+                  "nombre": "Juan"
+                },
+                "doctor": {
+                  "id": "000002",
+                  "nombre": "Pepito Perez"
+                }
+              },
+              "hijos": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tipo": "String",
+      "dato": "Doctores",
+      "hijos": [
+        {
+          "tipo": "Doctor",
+          "dato": {
+            "id": "000002",
+            "nombre": "Pepito Perez"
+          },
+          "hijos": []
+        }
+      ]
+    }
+  ]
+}

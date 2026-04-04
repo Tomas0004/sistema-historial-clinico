@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<HBox prefHeight="800.0" prefWidth="1500.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.clinica.ui.MainController">
+    <VBox prefWidth="220.0" spacing="16.0" style="-fx-background-color: linear-gradient(to bottom, #16222a, #3a6073); -fx-padding: 24; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 18, 0, 0, 4);">
+        <Button fx:id="btnSectionData" text="Añadir Paciente / Doctor" onAction="#onShowDataSection" />
+        <Button fx:id="btnSectionSchedule" text="Agendar Cita" onAction="#onShowScheduleSection" />
+        <Button fx:id="btnSectionReport" text="Generar Reporte" onAction="#onShowReportSection" />
+    </VBox>
+
+    <VBox prefHeight="500.0" prefWidth="1200.0" spacing="15.0">
+        <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+        </padding>
+
+        <Label text="Gestión de Historias Clínicas" textFill="#d11111">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+
+        <VBox fx:id="sectionData" spacing="15.0">
+            <Label text="Añadir Paciente" />
+            <GridPane hgap="20.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <Label text="Nombre:" />
+                <TextField fx:id="txtNombre" GridPane.columnIndex="1" />
+                <Label text="ID Paciente:" GridPane.rowIndex="1" />
+                <TextField fx:id="txtID" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            </GridPane>
+            <Button fx:id="btnInsertar" onAction="#onAddPaciente" text="Añadir Paciente" />
+
+            <Label text="Añadir Doctor" />
+            <GridPane hgap="20.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="200.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <Label text="ID Doctor:" />
+                <TextField fx:id="txtDoctorId" GridPane.columnIndex="1" />
+                <Label text="Nombre Doctor:" GridPane.rowIndex="1" />
+                <TextField fx:id="txtDoctorNombre" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            </GridPane>
+            <Button fx:id="btnInsertarDoctor" onAction="#onAddDoctor" text="Añadir Doctor" />
+        </VBox>
+
+        <VBox fx:id="sectionSchedule" spacing="15.0" visible="false" managed="false">
+            <Label text="Agendar Cita" />
+            <HBox spacing="10.0">
+                <ComboBox fx:id="comboPaciente" promptText="Seleccionar Paciente" />
+                <ComboBox fx:id="comboDoctor" promptText="Seleccionar Doctor" />
+                <DatePicker fx:id="datePicker" />
+                <Button fx:id="btnAgendar" onAction="#onSchedule" text="Agendar" />
+            </HBox>
+
+            <Label text="Pacientes" />
+            <TableView fx:id="tablePacientes" prefHeight="100">
+                <columns>
+                    <TableColumn text="ID" fx:id="colPacId" />
+                    <TableColumn text="Nombre" fx:id="colPacNombre" />
+                </columns>
+            </TableView>
+
+            <Label text="Doctores" />
+            <TableView fx:id="tableDoctores" prefHeight="100">
+                <columns>
+                    <TableColumn text="ID" fx:id="colDocId" />
+                    <TableColumn text="Nombre" fx:id="colDocNombre" />
+                </columns>
+            </TableView>
+
+            <Label text="Citas" />
+            <HBox spacing="10.0">
+                <TableView fx:id="tableCitas" prefHeight="150">
+                    <columns>
+                        <TableColumn text="Fecha" fx:id="colFecha" />
+                        <TableColumn text="Paciente" fx:id="colPaciente" />
+                        <TableColumn text="Doctor" fx:id="colDoctor" />
+                    </columns>
+                </TableView>
+                <Button fx:id="btnCancelar" onAction="#onCancel" text="Cancelar Seleccionada" />
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="sectionReport" spacing="15.0" visible="false" managed="false">
+            <HBox spacing="10.0">
+                <Button fx:id="btnGenerate" onAction="#onGenerateJSON" text="Generar JSON" />
+                <Button fx:id="btnReporte" onAction="#onGenerarReporte" text="Ver Reporte" />
+            </HBox>
+            <Label text="Consola de Reportes:" />
+            <TextArea fx:id="txtAreaReporte" prefHeight="200.0" prefWidth="360.0" />
+        </VBox>
+    </VBox>
+</HBox>
